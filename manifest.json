@@ -1,0 +1,33 @@
+{
+  "name": "Media URL Picker",
+  "version": "1.0.0",
+  "manifest_version": 3,
+
+  "permissions": ["contextMenus", "scripting", "tabs"],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "icons": {
+    "128": "icons/icon.png"
+  },
+  "commands": {
+    "toggle-picker": {
+      "suggested_key": {
+        "default": "Ctrl+Z",
+        "mac": "Command+Z"
+      },
+      "description": "Active/Deactive Media Picker"
+    }
+  }
+}
